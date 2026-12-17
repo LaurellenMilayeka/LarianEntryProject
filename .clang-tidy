@@ -1,0 +1,21 @@
+# .clang-tidy — à la racine du projet
+Checks: >
+  -*,
+  modernize-*,
+  bugprone-*,
+  performance-*,
+  -modernize-use-trailing-return-type,
+  -modernize-avoid-c-arrays,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-branch-clone,
+  -bugprone-reserved-identifier,
+  -performance-enum-size,
+  -performance-move-const-arg
+
+WarningsAsErrors: 'bugprone-*,performance-*'
+HeaderFilterRegex: '.*/(core|sim|app)/include/.*'
+FormatStyle: file
+
+CheckOptions:
+  - key: modernize-use-nullptr.NullMacros
+    value: 'NULL'

@@ -11,11 +11,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Leaving the option to build the game without graphics to perform tests faster
 option(LEP_BUILD_APP    "Build the windowed game"   ON)
 option(LEP_BUILD_TESTS  "Build the test suite"      ON)
-option(LEP_SANITIZERS   "Enable ASan and UBSan"     OFF)
 
 #include(cmake/CompilerWarnings.cmake)
-#include(cmake/Sanitizers.cmake)
+include(cmake/Sanitizers.cmake)
 include(cmake/Dependencies.cmake)
+include(cmake/ClangTidy.cmake)
 
 add_subdirectory(core)
 add_subdirectory(sim)

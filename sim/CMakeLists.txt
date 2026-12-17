@@ -8,5 +8,6 @@ target_compile_options(sim PRIVATE
 )
 target_include_directories(sim PUBLIC include)
 target_link_libraries(sim PUBLIC lep::core)
+lep_enable_clang_tidy(sim)
 #lep_set_warnings(sim)
-#lep_set_sanitizers(sim)
+lep_enable_sanitizers(sim)

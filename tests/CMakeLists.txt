@@ -13,5 +13,7 @@ target_compile_options(tests PRIVATE
         $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror>
 )
 
+lep_enable_sanitizers(tests)
+
 include(Catch)
 catch_discover_tests(tests)
