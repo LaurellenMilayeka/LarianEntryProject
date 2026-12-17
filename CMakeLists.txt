@@ -15,7 +15,7 @@ option(LEP_SANITIZERS   "Enable ASan and UBSan"     OFF)
 
 #include(cmake/CompilerWarnings.cmake)
 #include(cmake/Sanitizers.cmake)
-#include(cmake/Dependencies.cmake)
+include(cmake/Dependencies.cmake)
 
 add_subdirectory(core)
 add_subdirectory(sim)
@@ -27,7 +27,3 @@ if (LEP_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()
-
-add_executable(LarianEntryProject app/src/main.cpp
-        core/src/dummy.cpp
-        sim/src/dummy.cpp)

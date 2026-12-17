@@ -3,6 +3,11 @@ add_library(core
 )
 add_library(lep::core ALIAS core)
 
+target_compile_options(core PRIVATE
+        $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
+        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror>
+)
+
 target_include_directories(core PUBLIC include)
 #lep_set_warnings(core) # CompilerWarning.cmake
 #lep_enable_sanitizers(core) # Sanitizers.cmake

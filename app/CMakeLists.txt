@@ -1,7 +1,13 @@
 add_executable(app
     src/main.cpp
 )
-target_link_libraries(app PRIVATE lep::sim glfw3)
+
+target_compile_options(app PRIVATE
+        $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
+        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror>
+)
+
+target_link_libraries(app PRIVATE lep::sim)
 #lep_set_warnings(app)
 
 if(WIN32)
