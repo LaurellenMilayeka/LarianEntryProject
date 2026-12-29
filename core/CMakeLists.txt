@@ -1,5 +1,8 @@
 add_library(core
     src/dummy.cpp
+        include/Entity.h
+        src/EntityPool.cpp
+        src/EntityPool.h
 )
 add_library(lep::core ALIAS core)
 

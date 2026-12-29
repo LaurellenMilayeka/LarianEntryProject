@@ -1,6 +1,6 @@
 add_executable(tests
-        core/core_tests.cpp
-        core/core_tests.cpp
+        core/core/Entity_CTests.cpp
+        core/core/EntityPool_CTests.cpp
 )
 
 target_link_libraries(tests PRIVATE
