@@ -14,6 +14,7 @@ target_compile_options(tests PRIVATE
 )
 
 lep_enable_sanitizers(tests)
+lep_enable_coverage(tests)
 
 include(Catch)
 catch_discover_tests(tests)

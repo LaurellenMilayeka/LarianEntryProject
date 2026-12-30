@@ -15,3 +15,4 @@ target_include_directories(core PUBLIC include)
 lep_enable_clang_tidy(core)
 #lep_set_warnings(core) # CompilerWarning.cmake
 lep_enable_sanitizers(core)
+lep_enable_coverage(core)

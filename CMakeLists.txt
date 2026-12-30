@@ -14,6 +14,7 @@ option(LEP_BUILD_TESTS  "Build the test suite"      ON)
 
 #include(cmake/CompilerWarnings.cmake)
 include(cmake/Sanitizers.cmake)
+include(cmake/Coverage.cmake)
 include(cmake/Dependencies.cmake)
 include(cmake/ClangTidy.cmake)
 

@@ -12,6 +12,10 @@ jobs:
   build:
     runs-on: ${{ matrix.os }}
 
+    # The coverage deploy step pushes to the code-coverage branch.
+    permissions:
+      contents: write
+
     strategy:
       # Set fail-fast to false to ensure that feedback is delivered for all matrix combinations. Consider changing this to true when your workflow is stable.
       fail-fast: false
@@ -45,7 +49,7 @@ jobs:
             c_compiler: cl
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
 
     - name: Set reusable strings
       # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
@@ -63,6 +67,7 @@ jobs:
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
         -DENABLE_SANITIZERS=ON
+        -DENABLE_COVERAGE=${{ (runner.os == 'Linux' && matrix.c_compiler == 'gcc') && 'ON' || 'OFF' }}
         -S ${{ github.workspace }}
 
     - name: Build
@@ -74,3 +79,28 @@ jobs:
       # Execute tests defined by the CMake configuration. Note that --build-config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
       # See https://cmake.org/cmake/help/latest/manual/ctest.1.html for more detail
       run: ctest -VV --build-config ${{ matrix.build_type }}
+
+    - name: Generate gcovr report
+      # Coverage is only built in the Linux GCC job (ENABLE_COVERAGE above, see
+      # cmake/Coverage.cmake): gcovr reads GCC's .gcda files, which clang and MSVC don't write.
+      if: runner.os == 'Linux' && matrix.c_compiler == 'gcc'
+      shell: bash
+      run: |
+        pipx install gcovr
+        mkdir -p coverage
+        gcovr --root "${{ github.workspace }}" \
+          --filter core/ --filter sim/ \
+          --xml coverage/coverage.xml \
+          --html-details coverage/index.html \
+          --print-summary \
+          "${{ steps.strings.outputs.build-output-dir }}"
+
+    - name: Deploy coverage report to the code-coverage branch
+      # Only for pushes (a pull request's token may not write to the repository),
+      # and only from the job that generated the report.
+      if: github.event_name == 'push' && runner.os == 'Linux' && matrix.c_compiler == 'gcc'
+      uses: JamesIves/github-pages-deploy-action@v4
+      with:
+        branch: code-coverage
+        folder: coverage
+        target-folder: ${{ github.ref_name }}/gcovr
