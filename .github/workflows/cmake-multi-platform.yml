@@ -95,6 +95,18 @@ jobs:
           --print-summary \
           "${{ steps.strings.outputs.build-output-dir }}"
 
+    - name: Generate coverage badge
+      # SVG badge for the README, deployed with the report. Its percentage combines
+      # lines and branches: (lines + branches covered) / (lines + branches).
+      # --local draws it from genbadge's bundled template; the default asks shields.io.
+      if: runner.os == 'Linux' && matrix.c_compiler == 'gcc'
+      shell: bash
+      run: |
+        pipx install "genbadge[coverage]"
+        genbadge coverage --local \
+          -i coverage/coverage.xml \
+          -o coverage/coverage.svg
+
     - name: Deploy coverage report to the code-coverage branch
       # Only for pushes (a pull request's token may not write to the repository),
       # and only from the job that generated the report.
