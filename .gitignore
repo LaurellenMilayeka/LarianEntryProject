@@ -7,3 +7,6 @@ build/
 
 # Symlink to the build's compilation database (for clang-tidy / clangd)
 compile_commands.json
+
+# Locally downloaded toolchains (MSVC via msvc-wine, not redistributable)
+external-compilers/

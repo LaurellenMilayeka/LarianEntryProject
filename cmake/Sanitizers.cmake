@@ -9,7 +9,7 @@ function(lep_enable_sanitizers target)
 
     if (MSVC)
         # MSVC has ASan only (no UBSan).
-        target_compile_options(${target} PRIVATE /Zi /fsanitize=address)
+        target_compile_options(${target} PRIVATE /DEBUG /Zi /fsanitize=address)
     else()
         target_compile_options(${target} PRIVATE
             -fsanitize=address,undefined

@@ -17,7 +17,7 @@ class EntityPool {
 
 public:
 
-    static Entity const& create();
+    static Entity create();
     static bool isAlive(Entity const& e);
     static void destroy(Entity const& e);
     static uint32_t aliveCount();

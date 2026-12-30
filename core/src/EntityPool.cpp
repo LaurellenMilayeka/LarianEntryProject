@@ -10,11 +10,11 @@
 std::list<Entity> EntityPool::m_Pool = {};
 std::list<Entity> EntityPool::m_FreeList = {};
 
-Entity const& EntityPool::create() {
+Entity EntityPool::create() {
     static uint32_t indexCount = 0;
 
     if ( ! m_FreeList.empty()) {
-        const Entity &reuseEnt = m_FreeList.front();
+        const Entity reuseEnt(m_FreeList.front().index, m_FreeList.front().generation);
         m_FreeList.pop_front();
         m_Pool.push_back(reuseEnt);
     } else {
