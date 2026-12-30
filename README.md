@@ -1,0 +1,1 @@
+[![CMake on multiple platforms](https://github.com/LaurellenMilayeka/LarianEntryProject/actions/workflows/cmake-multi-platform.yml/badge.svg?branch=master)](https://github.com/LaurellenMilayeka/LarianEntryProject/actions/workflows/cmake-multi-platform.yml)
